@@ -1,5 +1,5 @@
 import "./App.css";
-import ProjectCard from "./components/projectCard";
+import ProjectCard from "./components/ProjectCard";
 import { projects } from "./data/projects";
 
 function App() {
@@ -12,7 +12,7 @@ function App() {
         <h2>Projects</h2>
         <ul>
           {projects.map((project) => (
-            <ProjectCard key={project.title} project={project}/>
+            <ProjectCard key={project.slug} project={project}/>
           ))}
         </ul>
       </section>
