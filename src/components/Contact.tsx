@@ -124,7 +124,6 @@ function Contact() {
             type="text"
             value={values.message}
             onChange={handleChange}
-            autoComplete="message"
             aria-invalid={!!errors.message}
             aria-describedby={errors.message ? "message-error" : undefined}
           />
@@ -135,9 +134,25 @@ function Contact() {
           )}
         </div>
 
-        <button type="submit" className="button">
-          Send message
+        <button
+          type="submit"
+          className="button"
+          disabled={status === "submitting"}
+        >
+          {status === "submitting" ? "Sending…" : "Send message"}
         </button>
+
+        {status === "success" && (
+          <p role="status" className={styles.success}>
+            Thanks! Your message has been sent. I'll get back to you soon.
+          </p>
+        )}
+
+        {status === "error" && (
+          <p role="alert" className={styles.errorMessage}>
+            Something went wrong. Please email me directly at you@example.com.
+          </p>
+        )}
       </form>
     </section>
   );
