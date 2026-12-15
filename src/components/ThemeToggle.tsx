@@ -1,4 +1,5 @@
 import { useTheme } from "../hooks/useTheme";
+import styles from "../components/ThemeToggle.module.css";
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -6,6 +7,7 @@ function ThemeToggle() {
 
   return (
     <button
+    className={styles.toggle}
       type="button"
       onClick={toggleTheme}
       aria-label={`Switch to ${nextTheme} mode`}

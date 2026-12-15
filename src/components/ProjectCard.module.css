@@ -1,48 +1,67 @@
 .card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: var(--space-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    color: inherit;
-    text-decoration: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
 .card:hover {
-    border-color: var(--color-accent)
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent);
 }
 
-.card:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+.link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  background: var(--color-tag-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
 }
 
 .title {
-    margin: 0;
+  margin: 0;
+}
+
+.summary {
+  margin: 0;
+  color: var(--color-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .tags {
   list-style: none;
   padding: 0;
-  margin: 0;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
-}
-
-.tag {
-    font-size: 0.75rem;
-    background: #e8f1ec;
-    border-radius: 999px;
-    padding: var(--space-xs) var(--space-sm);
-    color: var(--color-accent);
-}
-
-.summary {
-    margin: 0;
-    color: var(--color-muted);
 }
 
 .confidential {
@@ -50,10 +69,11 @@
   color: var(--color-muted);
 }
 
-.article {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  padding: var(--space-xl) 0;
-  max-width: 70ch;
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
 }

@@ -36,3 +36,22 @@
 .links a:hover {
   color: var(--color-accent);
 }
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.toggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: var(--radius);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+}

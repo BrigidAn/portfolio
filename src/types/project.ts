@@ -11,4 +11,6 @@ export type Project = {
   };
   featured: boolean;
   confidential?: boolean;
+  image?: string;
+  imageAlt?: string;
 };

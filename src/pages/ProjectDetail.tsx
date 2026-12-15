@@ -31,7 +31,7 @@ function ProjectDetail() {
       </ul>
       <ul className={styles.tags}>
         {project.stack.map((tech) => (
-          <li className={styles.tag} key={tech}>
+          <li key={tech} className="tag">
             {tech}
           </li>
         ))}

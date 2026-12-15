@@ -1,5 +1,6 @@
 import styles from "./About.module.css";
 import { skillGroups } from "../data/skills";
+import Timeline from "./Timeline";
 
 function About() {
   return (
@@ -40,6 +41,8 @@ function About() {
           ))}
         </div>
       </div>
+      <h3 className={styles.subheading}>Experience</h3>
+      <Timeline />
     </section>
   );
 }

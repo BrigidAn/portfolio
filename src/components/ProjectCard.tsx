@@ -8,22 +8,34 @@ type ProjectCardProps = {
 
 function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <li>
-      <Link to={`/projects/${project.slug}`} className={styles.card}>
-        <h3 className={styles.title}>{project.title}</h3>
-        <p className={styles.summary}>{project.summary}</p>
-        <div className={styles.tags}>
-          {project.stack.map((tech) => (
-            <span key={tech} className={styles.tag}>
-              {tech}
-            </span>
-          ))}
-        </div>
-        {project.confidential && (
-          <small className={styles.confidential}>
-            Work project, code is private
-          </small>
+    <li className={styles.card}>
+      <Link to={`/projects/${project.slug}`} className={styles.link}>
+        {project.image && (
+          <img
+            src={project.image}
+            alt={project.imageAlt ?? ""}
+            className={styles.image}
+            loading="lazy"
+            width={1600}
+            height={1000}
+          />
         )}
+        <div className={styles.body}>
+          <h3 className={styles.title}>{project.title}</h3>
+          <p className={styles.summary}>{project.summary}</p>
+          <div className={styles.tags}>
+            {project.stack.map((tech) => (
+              <span key={tech} className="tag">
+                {tech}
+              </span>
+            ))}
+          </div>
+          {project.confidential && (
+            <small className={styles.confidential}>
+              Work project, code is private
+            </small>
+          )}
+        </div>
       </Link>
     </li>
   );
