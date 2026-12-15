@@ -1,0 +1,50 @@
+.about {
+  padding: var(--space-xl) 0;
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.bio p {
+  margin-top: 0;
+  max-width: 60ch;
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.group h3 {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.list li {
+  font-size: 0.75rem;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 999px;
+  background: #e8f1ec;
+  color: var(--color-accent);
+}

@@ -1,4 +1,5 @@
 import type { Project } from "../types/project";
+import styles from "./ProjectCard.module.css";
 
 type ProjectCardProps = {
   project: Project;
@@ -6,11 +7,21 @@ type ProjectCardProps = {
 
 function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <li>
-      <h3>{project.title}</h3>
-      <p>{project.stack.join(", ")}</p>
-      <p>{project.summary}</p>
-      <p>{project.confidential && (<small>Work project, code is private</small>)}</p>
+    <li className={styles.card}>
+      <h3 className={styles.title}>{project.title}</h3>
+      <p className={styles.summary}>{project.summary}</p>
+      <div className={styles.tags}>
+        {project.stack.map((tech) => (
+          <span key={tech} className={styles.tag}>
+            {tech}
+          </span>
+        ))}
+      </div>
+      {project.confidential && (
+        <small className={styles.confidential}>
+          Work project, code is private
+        </small>
+      )}
     </li>
   );
 }

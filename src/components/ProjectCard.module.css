@@ -1,0 +1,41 @@
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);  
+}
+
+.card:hover {
+    border-color: var(--color-accent)
+}
+
+.title {
+    margin: 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.tag {
+    font-size: 0.75rem;
+    background: #e8f1ec;
+    border-radius: 999px;
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--color-accent);
+}
+
+.summary {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+.confidential {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
