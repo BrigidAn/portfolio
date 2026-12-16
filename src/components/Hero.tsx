@@ -1,4 +1,5 @@
 import styles from "./Hero.module.css";
+import cv from "../assets/cv.pdf";
 
 function Hero() {
   return (
@@ -16,7 +17,11 @@ function Hero() {
         <a className="button" href="#projects">
           View projects
         </a>
-        <a className="button button-secondary" href="/cv.pdf" download>
+        <a
+          className="button button-secondary"
+          href={cv}
+          download="Brigid-A-CV.pdf"
+        >
           Download CV
         </a>
       </div>

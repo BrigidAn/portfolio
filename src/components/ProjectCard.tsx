@@ -1,14 +1,23 @@
+import type { CSSProperties } from "react";
 import type { Project } from "../types/project";
 import { Link } from "react-router";
+import { useInView } from "../hooks/useInView";
 import styles from "./ProjectCard.module.css";
 
 type ProjectCardProps = {
   project: Project;
+  index: number;
 };
 
-function ProjectCard({ project }: ProjectCardProps) {
+function ProjectCard({ project, index }: ProjectCardProps) {
+  const { ref, isVisible } = useInView<HTMLLIElement>();
+
   return (
-    <li className={styles.card}>
+    <li
+      ref={ref}
+      className={`${styles.card} reveal ${isVisible ? "is-visible" : ""}`}
+      style={{ "--reveal-delay": `${index * 120}ms` } as CSSProperties}
+    >
       <Link to={`/projects/${project.slug}`} className={styles.link}>
         {project.image && (
           <img
