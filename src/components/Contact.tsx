@@ -150,7 +150,7 @@ function Contact() {
 
         {status === "error" && (
           <p role="alert" className={styles.errorMessage}>
-            Something went wrong. Please email me directly at you@example.com.
+            Something went wrong. Please email me directly at ochimerema@gmail.com.
           </p>
         )}
       </form>
